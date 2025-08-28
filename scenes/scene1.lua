@@ -1,22 +1,25 @@
+
+-- CONFIGURATIONS
+
 local scene1 = {
-    scenes = {},
-    sceneTexts = { 
+    sceneTexts = { -- Scene texts for consecutive Frames
         "This is my sample frame 1",
         "This is my sample frame 2"
     },
-    folder = "scenes/scene1/",
-    type = ".png",
-    nextScene = "scene2",
-    currentIndex = 1,
-    timer = 0,
-    fadeTimer = 0
+    folder = "scenes/scene1/", -- Folder path for scene images
+    type = ".png", -- Image type ( All images must use the same type )
+    nextScene = "scene2", -- Next scene ( Use nil if no next scene )
 }
-local scn = scene1
+local scn = scene1 -- Change this to the scene name
 
 
 -- DO NOT CONFIGURE BELOW UNLESS YOU'RE AWARE
 
 function scn:load()
+    self.scenes = {}
+    self.currentIndex = 1
+    self.timer = 0
+    self.fadeTimer = 0
     for i = 1, 2 do
         self.scenes[i] = lg.newImage(self.folder .. i .. self.type)
     end
