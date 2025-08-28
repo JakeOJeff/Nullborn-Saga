@@ -1,12 +1,10 @@
 local scene1 = {
     scenes = {},
     sceneTexts = { 
-        "Long ago, the gods danced in basking glory",
-        "They shaped the worlds with light, laughter... and law", "But from their order... came envy",
-        "Null was born, the end... with no beginning", "The war was historic, the gods fought... and fell",
-        "And from their ashes, one spark remained", "Orbis, the last light! The only hope left."
+        "This is my sample frame 1",
+        "This is my sample frame 2"
     },
-    folder = "scenes",
+    folder = "scenes/scene1/",
     type = ".png",
     currentIndex = 1,
     timer = 0,
@@ -14,7 +12,7 @@ local scene1 = {
 }
 
 function scene1:load()
-    for i = 1, 7 do
+    for i = 1, 2 do
         self.scenes[i] = lg.newImage(self.folder .. i .. self.type)
     end
 end
@@ -30,8 +28,7 @@ function scene1:draw()
     lg.setColor(1, 1, 1, self.fadeTimer)
     if self.scenes[self.currentIndex] then
         lg.push()
-        lg.scale(scale, scale)
-        lg.draw(self.scenes[self.currentIndex], cenW, cenH)
+        lg.draw(self.scenes[self.currentIndex])
         lg.pop()
     end
 

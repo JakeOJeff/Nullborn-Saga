@@ -1,11 +1,11 @@
-local SceneryInit = require("src.libs.scenery")
+local SceneryInit = require("scenery")
 
 lg = love.graphics
-paragraph = love.graphics.newFont("bitmap.ttf", 24)
+paragraph = love.graphics.newFont("bitmap.ttf", 46)
+wW, wH = love.graphics.getDimensions()
 
 local scenery = SceneryInit(
-    { path = "src.menu", key = "scene1", },
-    { path = "src.game", key = "game", default = "true" }
+    { path = "scenes.scene1", key = "scene1", }
 )
 
 scenery:hook(love)
