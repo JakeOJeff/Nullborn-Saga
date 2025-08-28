@@ -6,25 +6,30 @@ local scene1 = {
     },
     folder = "scenes/scene1/",
     type = ".png",
+    nextScene = "scene2",
     currentIndex = 1,
     timer = 0,
     fadeTimer = 0
 }
+local scn = scene1
 
-function scene1:load()
+
+-- DO NOT CONFIGURE BELOW UNLESS YOU'RE AWARE
+
+function scn:load()
     for i = 1, 2 do
         self.scenes[i] = lg.newImage(self.folder .. i .. self.type)
     end
 end
 
-function scene1:update(dt)
+function scn:update(dt)
     self.timer = self.timer + dt
     if self.fadeTimer < 1 then
         self.fadeTimer = self.fadeTimer + (.5 * dt)
     end
 end
 
-function scene1:draw()
+function scn:draw()
     lg.setColor(1, 1, 1, self.fadeTimer)
     if self.scenes[self.currentIndex] then
         lg.push()
@@ -51,26 +56,28 @@ function scene1:draw()
 
 end
 
-function scene1:keypressed(key)
+function scn:keypressed(key)
     self:inputReceived()
 end
 
-function scene1:gamepadpressed(joystic, button)
+function scn:gamepadpressed(joystick, button)
     self:inputReceived()
 end
 
-function scene1:mousepressed(x, y, button)
+function scn:mousepressed(x, y, button)
     self:inputReceived()
 end
 
-function scene1:inputReceived()
+function scn:inputReceived()
     if self.currentIndex < #self.sceneTexts then
         self.currentIndex = self.currentIndex + 1
         self.timer = 0
         self.fadeTimer = 0
     else
-        scene1.setScene("scene2")
+        if self.nextScene then
+            scn.setScene(self.nextScene)
+        end
     end
 end
 
-return scene1
+return scn
